@@ -1,0 +1,85 @@
+<div class="container mt-4">
+  <div>
+    <h2>Modifier un Film :</h2>
+  </div>
+  <form>
+    <div hidden class="col-sm-2 col-md-2 col-lg-2">
+      <label>ID Film</label>
+      <input type="text" [(ngModel)]="currentFilm.idFilm" name="idFilm" class="form-control" />
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Nom Film</label>
+      <input type="text" [(ngModel)]="currentFilm.nomFilm" name="nomFilm" class="form-control" />
+    </div>
+
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>Prix Film</label>
+      <input type="number" [(ngModel)]="currentFilm.prixFilm" name="prixFilm" class="form-control" />
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Date création</label>
+      <input
+        type="date"
+        [ngModel]="currentFilm.dateCreation | date: 'yyyy-MM-dd'"
+        (ngModelChange)="currentFilm.dateCreation = $event"
+        name="dateCreation"
+        class="form-control"
+      />
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Genre</label>
+      <select class="form-control form-control-lg" id="idGenre" name="idGenre" [(ngModel)]="updatedGenreId">
+        @for (genre of genres; track genre.idGenre) {
+          <option [value]="genre.idGenre">{{ genre.nomGenre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-sm-16 col-md-16 col-lg-16">
+      <img [src]="myImage" class="card-img-top img-fluid rounded-start" style="width: 500px; height: 300px" />
+    </div>
+
+    <div class="col-sm-16 col-md-16 col-lg-16">
+      <label class="mb-2">Image :</label>
+      <input type="file" (change)="onImageUpload($event)" class="form-control" />
+    </div>
+
+    <div class="mt-2">
+      <button type="button" (click)="onAddImageFilm()" class="btn btn-success">Ajouter Image</button>
+    </div>
+
+    <div class="card shadow mb-4">
+      <div class="card-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Images</th>
+              <th></th>
+            </tr>
+          </thead>
+          @for (img of currentFilm.images; track currentFilm.idFilm) {
+            <tbody>
+              <tr>
+                <td>
+                  <img
+                    class="card-img-top img-responsive"
+                    [src]="'data:' + img.type + ';base64,' + img.image"
+                    style="height: 50px; width: 100px"
+                  />
+                </td>
+                <td style="width: 20%"><a class="btn btn-danger" (click)="supprimerImage(img)">Supprimer</a></td>
+              </tr>
+            </tbody>
+          }
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-2">
+      <button type="submit" (click)="updateFilm()" class="btn btn-success">Modifier</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,52 @@
+<div class="container mt-4">
+  <form class="form-inline">
+    <div class="form-group mx-sm-3 mb-2 mt-2">
+      <label>Nom Film</label>
+      <input type="text" class="form-control" [(ngModel)]="nomFilm" name="nomFilm" />
+      <button type="submit" (click)="rechercherFilms()" class="btn btn-primary mb-2 ms-2">Rechercher</button>
+    </div>
+  </form>
+
+  <form class="form-inline">
+    <div class="form-group mx-sm-3 mb-2 mt-2">
+      <label>Nom Film en tapant</label>
+      <input class="form-control" #searchInput (keyup)="onKeyUp(searchInput.value)" />
+    </div>
+  </form>
+
+  <form class="form-inline">
+    <div class="form-group mx-sm-3 mb-2 mt-2">
+      <label>Nom Film en tapant</label>
+      <input #nom [(ngModel)]="searchTerm" name="searchTerm" class="form-control" />
+    </div>
+  </form>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <tr>
+          <th>Id</th>
+          <th>Nom</th>
+          <th>Prix</th>
+          <th>Date Création</th>
+          <th>Genre</th>
+        </tr>
+        @for (film of films | searchFilter: searchTerm; track film.idFilm) {
+          <tbody>
+            <tr>
+              <td>{{ film.idFilm }}</td>
+              <td>{{ film.nomFilm }}</td>
+              <td>{{ film.prixFilm }}</td>
+              <td>{{ film.dateCreation | date: 'dd/MM/yyyy' }}</td>
+              @if (film.genre) {
+                <td>{{ film.genre.nomGenre }}</td>
+              } @else {
+                <td>PAS DE GENRE</td>
+              }
+            </tr>
+          </tbody>
+        }
+      </table>
+    </div>
+  </div>
+</div>
